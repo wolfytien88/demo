@@ -7,8 +7,15 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <h1>踩地雷遊戲</h1>
-    <div id="game">
+    <div id="start-screen">
+        <h1>踩地雷遊戲</h1>
+        <p>選擇難度等級：</p>
+        <button class="level-btn" data-level="easy">初級 (9x9, 10 地雷)</button>
+        <button class="level-btn" data-level="medium">中級 (16x16, 40 地雷)</button>
+        <button class="level-btn" data-level="hard">高級 (30x16, 99 地雷)</button>
+    </div>
+    <div id="game" style="display: none;">
+        <h1>踩地雷遊戲</h1>
         <div id="board"></div>
         <button id="reset">重新開始</button>
         <div id="status">遊戲進行中</div>

@@ -1,9 +1,13 @@
-const ROWS = 10;
-const COLS = 10;
-const MINES = 10;
-
+let ROWS, COLS, MINES;
 let board = [];
 let gameOver = false;
+let currentLevel = null;
+
+const levels = {
+    easy: { rows: 9, cols: 9, mines: 10 },
+    medium: { rows: 16, cols: 16, mines: 40 },
+    hard: { rows: 16, cols: 30, mines: 99 }
+};
 
 function initBoard() {
     board = [];
@@ -152,7 +156,24 @@ function resetGame() {
     renderBoard();
 }
 
-document.getElementById('reset').addEventListener('click', resetGame);
+function startGame(level) {
+    currentLevel = level;
+    const config = levels[level];
+    ROWS = config.rows;
+    COLS = config.cols;
+    MINES = config.mines;
+    document.getElementById('start-screen').style.display = 'none';
+    document.getElementById('game').style.display = 'block';
+    resetGame();
+}
 
-initBoard();
-renderBoard();
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.level-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const level = btn.dataset.level;
+            startGame(level);
+        });
+    });
+
+    document.getElementById('reset').addEventListener('click', resetGame);
+});
